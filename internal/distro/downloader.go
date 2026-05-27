@@ -13,6 +13,7 @@ import (
 
 const (
 	GradleDistributionURL = "https://services.gradle.org/distributions"
+	progressBarWidth       = 40
 )
 
 type Downloader struct {
@@ -32,6 +33,52 @@ func NewDownloader() *Downloader {
 	}
 }
 
+type progressWriter struct {
+	total   int64
+	current int64
+	width   int
+}
+
+func (pw *progressWriter) Write(p []byte) (n int, err error) {
+	n = len(p)
+	pw.current += int64(n)
+	pw.draw()
+	return
+}
+
+func (pw *progressWriter) draw() {
+	if pw.total == 0 {
+		return
+	}
+	percent := float64(pw.current) / float64(pw.total)
+	filled := int(percent * float64(pw.width))
+	empty := pw.width - filled
+
+	percentStr := fmt.Sprintf("%3.0f%%", percent*100)
+	sizeStr := formatBytes(pw.current)
+	totalStr := formatBytes(pw.total)
+
+	bar := strings.Repeat("=", filled) + strings.Repeat(" ", empty)
+	fmt.Printf("\r[%s] %s %s / %s", bar, percentStr, sizeStr, totalStr)
+
+	if pw.current >= pw.total {
+		fmt.Println()
+	}
+}
+
+func formatBytes(bytes int64) string {
+	const unit = 1024
+	if bytes < unit {
+		return fmt.Sprintf("%d B", bytes)
+	}
+	div, exp := int64(unit), 0
+	for n := bytes / unit; n >= unit; n /= unit {
+		div *= unit
+		exp++
+	}
+	return fmt.Sprintf("%.1f %cB", float64(bytes)/float64(div), "KMGTPE"[exp])
+}
+
 func (d *Downloader) Download(version, destDir string) (*DownloadResult, error) {
 	filename := fmt.Sprintf("gradle-%s-bin.zip", version)
 	url := fmt.Sprintf("%s/%s", GradleDistributionURL, filename)
@@ -43,6 +90,7 @@ func (d *Downloader) Download(version, destDir string) (*DownloadResult, error) 
 	destPath := filepath.Join(destDir, filename)
 
 	if _, err := os.Stat(destPath); err == nil {
+		fmt.Printf("Gradle %s already cached\n", version)
 		return &DownloadResult{
 			Filename: filename,
 			Path:     destPath,
@@ -61,6 +109,9 @@ func (d *Downloader) Download(version, destDir string) (*DownloadResult, error) 
 		return nil, fmt.Errorf("download failed with status: %d", resp.StatusCode)
 	}
 
+	totalSize := resp.ContentLength
+	pw := &progressWriter{total: totalSize, width: progressBarWidth}
+
 	file, err := os.CreateTemp("", "gradle-*.zip")
 	if err != nil {
 		return nil, fmt.Errorf("failed to create temp file: %w", err)
@@ -68,7 +119,7 @@ func (d *Downloader) Download(version, destDir string) (*DownloadResult, error) 
 	defer os.Remove(file.Name())
 	defer file.Close()
 
-	size, err := io.Copy(file, resp.Body)
+	size, err := io.Copy(file, io.MultiWriter(pw))
 	if err != nil {
 		return nil, fmt.Errorf("failed to write file: %w", err)
 	}
