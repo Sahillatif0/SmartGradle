@@ -50,7 +50,6 @@ func (d *Downloader) Download(version, destDir string) (*DownloadResult, error) 
 	}
 
 	fmt.Printf("Downloading Gradle %s...\n", version)
-	fmt.Printf("From: %s\n", url)
 
 	resp, err := d.client.Get(url)
 	if err != nil {
@@ -69,10 +68,7 @@ func (d *Downloader) Download(version, destDir string) (*DownloadResult, error) 
 	defer os.Remove(file.Name())
 	defer file.Close()
 
-	writer := os.Stdout
-	multi := io.MultiWriter(file, writer)
-
-	size, err := io.Copy(multi, resp.Body)
+	size, err := io.Copy(file, resp.Body)
 	if err != nil {
 		return nil, fmt.Errorf("failed to write file: %w", err)
 	}
