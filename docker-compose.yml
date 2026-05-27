@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  gradle-cache:
+    image: gradlecache/server:latest
+    ports:
+      - "8081:8081"
+    volumes:
+      - gradle-cache:/root/.gradlecache
+    restart: unless-stopped
+
+volumes:
+  gradle-cache:
