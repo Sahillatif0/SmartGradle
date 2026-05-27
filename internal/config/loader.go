@@ -43,7 +43,7 @@ func DefaultConfigDir() (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return filepath.Join(home, ".gradlecache"), nil
+	return filepath.Join(home, ".smartgradle"), nil
 }
 
 func DefaultConfigPath() (string, error) {
@@ -57,10 +57,10 @@ func DefaultConfigPath() (string, error) {
 func Load() (*Config, error) {
 	viper.SetConfigName("config")
 	viper.SetConfigType("toml")
-	viper.AddConfigPath("$HOME/.gradlecache")
+	viper.AddConfigPath("$HOME/.smartgradle")
 	viper.AddConfigPath(".")
 
-	viper.SetDefault("cache.dir", "$HOME/.gradlecache")
+	viper.SetDefault("cache.dir", "$HOME/.smartgradle")
 	viper.SetDefault("cache.max_size_gb", 5)
 	viper.SetDefault("cache.auto_clean_days", 30)
 	viper.SetDefault("proxy.enabled", false)

@@ -14,9 +14,9 @@ import (
 func defaultCacheDir() string {
 	home, err := os.UserHomeDir()
 	if err != nil {
-		return ".gradlecache"
+		return ".smartgradle"
 	}
-	return filepath.Join(home, ".gradlecache")
+	return filepath.Join(home, ".smartgradle")
 }
 
 var installCmd = &cobra.Command{

@@ -59,9 +59,9 @@ func runConfigSet(cmd *cobra.Command, args []string) error {
 	case "cache.dir":
 		cfg.Cache.Dir = value
 	case "cache.max_size_gb":
-		fmt.Fprintf(os.Stderr, "Note: max_size_gb is numeric, use: gradlecache config set cache.max_size_gb %s\n", value)
+		fmt.Fprintf(os.Stderr, "Note: max_size_gb is numeric, use:.smartgradle config set cache.max_size_gb %s\n", value)
 	case "proxy.port":
-		fmt.Fprintf(os.Stderr, "Note: port is numeric, use: gradlecache config set proxy.port %s\n", value)
+		fmt.Fprintf(os.Stderr, "Note: port is numeric, use:.smartgradle config set proxy.port %s\n", value)
 	case "ci.export_format":
 		cfg.CI.ExportFormat = value
 	default:
