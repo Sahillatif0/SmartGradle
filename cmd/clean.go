@@ -3,7 +3,7 @@ package cmd
 import (
 	"fmt"
 
-	"github.com/gradlecache/cli/internal/cache"
+	"github.com/smartgradle/cli/internal/cache"
 	"github.com/spf13/cobra"
 )
 

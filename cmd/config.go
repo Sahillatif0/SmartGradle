@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/gradlecache/cli/internal/config"
+	"github.com/smartgradle/cli/internal/config"
 	"github.com/spf13/cobra"
 )
 

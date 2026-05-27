@@ -6,7 +6,7 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/gradlecache/cli/internal/proxy"
+	"github.com/smartgradle/cli/internal/proxy"
 	"github.com/spf13/cobra"
 )
 

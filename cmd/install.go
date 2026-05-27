@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/gradlecache/cli/internal/cache"
-	"github.com/gradlecache/cli/internal/distro"
+	"github.com/smartgradle/cli/internal/cache"
+	"github.com/smartgradle/cli/internal/distro"
 	"github.com/spf13/cobra"
 )
 
