@@ -41,6 +41,6 @@ func runServe(cmd *cobra.Command, args []string) error {
 
 func init() {
 	serveCmd.Flags().IntP("port", "p", 8081, "Server port")
-	serveCmd.Flags().StringP("host", "h", "0.0.0.0", "Bind address")
+	serveCmd.Flags().String("host", "0.0.0.0", "Bind address")
 	rootCmd.AddCommand(serveCmd)
 }
