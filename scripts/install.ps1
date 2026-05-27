@@ -1,19 +1,19 @@
-# GradleCache Windows Installer
+# SmartGradle Windows Installer
 
 param(
-    [string]$InstallDir = "$env:LOCALAPPDATA\GradleCache"
+    [string]$InstallDir = "$env:LOCALAPPDATA\SmartGradle"
 )
 
-$Repo = "gradlecache/cli"
+$Repo = "smartgradle/cli"
 $Version = "v0.1.0"
 
-Write-Host "Installing GradleCache to $InstallDir..." -ForegroundColor Cyan
+Write-Host "Installing SmartGradle to $InstallDir..." -ForegroundColor Cyan
 
 # Detect architecture
 $Arch = if ($env:PROCESSOR_ARCHITECTURE -eq "AMD64") { "amd64" } else { "arm64" }
 $Platform = "windows"
 
-$TarFile = "gradlecache-$Platform-$Arch.zip"
+$TarFile = "smartgradle-$Platform-$Arch.zip"
 $Url = "https://github.com/$Repo/releases/download/$Version/$TarFile"
 
 New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
@@ -36,5 +36,5 @@ if ($env:PATH -notlike "*$PathEntry*") {
     $env:PATH += ";$PathEntry"
 }
 
-Write-Host "GradleCache installed successfully!" -ForegroundColor Green
-Write-Host "Run 'gradlecache --version' to verify installation"
+Write-Host "SmartGradle installed successfully!" -ForegroundColor Green
+Write-Host "Run 'smartgradle --version' to verify installation"
