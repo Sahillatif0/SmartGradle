@@ -1,13 +1,13 @@
 version: '3.8'
 
 services:
-  gradle-cache:
-    image: gradlecache/server:latest
+  smartgradle-cache:
+    image: smartgradle/server:latest
     ports:
       - "8081:8081"
     volumes:
-      - gradle-cache:/root/.gradlecache
+      - smartgradle-cache:/root/.smartgradle
     restart: unless-stopped
 
 volumes:
-  gradle-cache:
+  smartgradle-cache:
