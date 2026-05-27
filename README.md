@@ -1,10 +1,10 @@
-# GradleCache
+# SmartGradle
 
 Local Gradle Distribution Cache & Version Manager
 
 ## Overview
 
-GradleCache manages Gradle distributions in a local cache, reducing duplicate downloads and enabling fast project switching. Perfect for developers working with multiple Gradle projects.
+SmartGradle manages Gradle distributions in a local cache, reducing duplicate downloads and enabling fast project switching. Perfect for developers working with multiple Gradle projects.
 
 ## Features
 
@@ -20,56 +20,56 @@ GradleCache manages Gradle distributions in a local cache, reducing duplicate do
 ### Via Go
 
 ```bash
-go install github.com/gradlecache/cli@latest
+go install github.com/smartgradle/cli@latest
 ```
 
 ### Build from Source
 
 ```bash
-git clone https://github.com/gradlecache/cli.git
+git clone https://github.com/smartgradle/cli.git
 cd cli
-go build -o gradlecache
+go build -o smartgradle
 ```
 
 ## Quick Start
 
 ```bash
 # Install a Gradle version
-gradlecache install 8.5
+smartgradle install 8.5
 
 # List cached versions
-gradlecache list
+smartgradle list
 
 # Pre-cache for a project
-gradlecache precache ./my-android-project
+smartgradle precache ./my-android-project
 
 # Start proxy server
-gradlecache proxy start
+smartgradle proxy start
 
 # Clean old versions
-gradlecache clean older-than 90
+smartgradle clean older-than 90
 ```
 
 ## Commands
 
 | Command | Description |
 |---------|-------------|
-| `gradlecache install [version]` | Install a Gradle version to cache |
-| `gradlecache uninstall [version]` | Remove a Gradle version from cache |
-| `gradlecache list` | List all cached versions |
-| `gradlecache precache [path]` | Pre-cache Gradle for a project |
-| `gradlecache proxy start` | Start the proxy server |
-| `gradlecache clean all` | Remove all cached versions |
-| `gradlecache cache status` | Show cache status |
-| `gradlecache ci-export` | Export CI environment variables |
+| `smartgradle install [version]` | Install a Gradle version to cache |
+| `smartgradle uninstall [version]` | Remove a Gradle version from cache |
+| `smartgradle list` | List all cached versions |
+| `smartgradle precache [path]` | Pre-cache Gradle for a project |
+| `smartgradle proxy start` | Start the proxy server |
+| `smartgradle clean all` | Remove all cached versions |
+| `smartgradle cache status` | Show cache status |
+| `smartgradle ci-export` | Export CI environment variables |
 
 ## Configuration
 
-Configuration is stored in `~/.gradlecache/config.toml`:
+Configuration is stored in `~/.smartgradle/config.toml`:
 
 ```toml
 [cache]
-dir = "~/.gradlecache"
+dir = "~/.smartgradle"
 max_size_gb = 5
 auto_clean_days = 30
 
@@ -83,13 +83,13 @@ upstream = "https://services.gradle.org"
 
 ```bash
 # Export for GitHub Actions
-gradlecache ci-export --format github-actions
+smartgradle ci-export --format github-actions
 
 # Export for GitLab CI
-gradlecache ci-export --format gitlab-ci
+smartgradle ci-export --format gitlab-ci
 
 # Docker integration
-gradlecache docker-init
+smartgradle docker-init
 ```
 
 ## License
