@@ -3,9 +3,9 @@
 set -e
 
 INSTALL_DIR="${HOME}/.local/bin"
-REPO="gradlecache/cli"
+REPO="smartgradle/cli"
 
-echo "Installing GradleCache..."
+echo "Installing SmartGradle..."
 
 # Detect OS
 if [[ "$OSTYPE" == "darwin"* ]]; then
@@ -37,7 +37,7 @@ if [ -z "$VERSION" ]; then
     VERSION="v0.1.0"
 fi
 
-TARFILE="gradlecache-${PLATFORM}-${ARCH}.tar.gz"
+TARFILE="smartgradle-${PLATFORM}-${ARCH}.tar.gz"
 URL="https://github.com/${REPO}/releases/download/${VERSION}/${TARFILE}"
 
 mkdir -p "$INSTALL_DIR"
@@ -49,8 +49,8 @@ echo "Extracting..."
 tar -xzf "/tmp/${TARFILE}" -C "$INSTALL_DIR"
 rm "/tmp/${TARFILE}"
 
-echo "✓ GradleCache installed to ${INSTALL_DIR}/gradlecache"
+echo "✓ SmartGradle installed to ${INSTALL_DIR}/smartgradle"
 
-if command -v gradlecache &> /dev/null; then
-    echo "Run 'gradlecache --version' to verify installation"
+if command -v smartgradle &> /dev/null; then
+    echo "Run 'smartgradle --version' to verify installation"
 fi
