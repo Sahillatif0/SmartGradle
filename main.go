@@ -1,7 +1,7 @@
 package main
 
 import (
-	"github.com/gradlecache/cli/cmd"
+	"github.com/smartgradle/cli/cmd"
 )
 
 func main() {
