@@ -49,7 +49,7 @@ func runCIDocker(cmd *cobra.Command, args []string) error {
 	fmt.Println(`
 services:
   gradle-cache:
-    image:.smartgradle/server:latest
+    image: smartgradle/server:latest
     ports:
       - "8081:8081"
     volumes:
