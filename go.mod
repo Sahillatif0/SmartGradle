@@ -1,4 +1,4 @@
-module github.com/gradlecache/cli
+module github.com/smartgradle/cli
 
 go 1.21
 
