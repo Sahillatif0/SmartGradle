@@ -10,7 +10,7 @@ import (
 
 var configCmd = &cobra.Command{
 	Use:   "config",
-	Short: "View and modify GradleCache configuration",
+	Short: "View and modify SmartGradle configuration",
 }
 
 var configShowCmd = &cobra.Command{
@@ -32,7 +32,7 @@ func runConfigShow(cmd *cobra.Command, args []string) error {
 		return fmt.Errorf("failed to load config: %w", err)
 	}
 
-	fmt.Println("GradleCache Configuration")
+	fmt.Println("SmartGradle Configuration")
 	fmt.Println("========================")
 	fmt.Printf("Cache Directory:     %s\n", cfg.Cache.Dir)
 	fmt.Printf("Max Size (GB):       %d\n", cfg.Cache.MaxSizeGB)

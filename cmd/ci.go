@@ -24,16 +24,16 @@ func runCIExport(cmd *cobra.Command, args []string) error {
 
 	switch format {
 	case "env":
-		fmt.Println("# GradleCache CI Environment Variables")
+		fmt.Println("# SmartGradle CI Environment Variables")
 		fmt.Println("export GRADLE_CACHE_URL=http://localhost:8081")
 		fmt.Println("export GRADLE_USER_HOME=/tmp/gradle-cache")
 	case "github-actions":
-		fmt.Println("# GradleCache GitHub Actions")
+		fmt.Println("# SmartGradle GitHub Actions")
 		fmt.Println("env:")
 		fmt.Println("  GRADLE_CACHE_URL: http://localhost:8081")
 		fmt.Println("  GRADLE_USER_HOME: /tmp/gradle-cache")
 	case "gitlab-ci":
-		fmt.Println("# GradleCache GitLab CI")
+		fmt.Println("# SmartGradle GitLab CI")
 		fmt.Println("variables:")
 		fmt.Println("  GRADLE_CACHE_URL: http://localhost:8081")
 		fmt.Println("  GRADLE_USER_HOME: /tmp/gradle-cache")
@@ -45,7 +45,7 @@ func runCIExport(cmd *cobra.Command, args []string) error {
 }
 
 func runCIDocker(cmd *cobra.Command, args []string) error {
-	fmt.Println("# GradleCache Docker Integration")
+	fmt.Println("# SmartGradle Docker Integration")
 	fmt.Println("# Add to your docker-compose.yml:")
 	fmt.Println(`
 services:
