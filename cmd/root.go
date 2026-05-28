@@ -11,14 +11,14 @@ var version = "0.1.0"
 
 var rootCmd = &cobra.Command{
 	Use:   "smartgradle",
-	Short: "SmartGradle - Local Gradle Distribution Cache & Version Manager",
-	Long: `SmartGradle manages Gradle distributions in a local cache,
-reducing duplicate downloads and enabling fast project switching.
+	Short: "SmartGradle - Gradle Build Optimizer & Cache Manager",
+	Long: `SmartGradle helps optimize Gradle builds and manage distributions.
 
 Quick Start:
+  smartgradle profile        # Profile current build
+  smartgradle profile quick  # Quick profile with assembleDebug
   smartgradle install 8.5    # Download and cache a Gradle version
-  smartgradle list           # Show all cached versions
-  smartgradle proxy start    # Start proxy server for caching`,
+  smartgradle list           # Show all cached versions`,
 }
 
 func Execute() {
